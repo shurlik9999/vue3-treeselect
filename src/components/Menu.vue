@@ -117,7 +117,7 @@ export default {
     renderNormalMenuInner() {
       const { instance } = this;
 
-      if (instance.rootOptionsStates.isLoading) {
+      if (instance.loading || instance.rootOptionsStates.isLoading) {
         return this.renderLoadingOptionsTip();
       } else if (instance.rootOptionsStates.loadingError) {
         return this.renderLoadingRootOptionsErrorTip();
@@ -134,7 +134,7 @@ export default {
     renderLocalSearchMenuInner() {
       const { instance } = this;
 
-      if (instance.rootOptionsStates.isLoading) {
+      if (instance.loading || instance.rootOptionsStates.isLoading) {
         return this.renderLoadingOptionsTip();
       } else if (instance.rootOptionsStates.loadingError) {
         return this.renderLoadingRootOptionsErrorTip();
@@ -223,7 +223,7 @@ export default {
       }
 
       return (
-        <Tip type="loading" icon="loader">
+        <Tip type="loading" icon="loader" role="status">
           {instance.loadingText}
         </Tip>
       );
@@ -309,7 +309,7 @@ export default {
       }
 
       return (
-        <Tip type="no-options" icon="warning">
+        <Tip type="no-options" icon="warning" role="status">
           {instance.noOptionsText}
         </Tip>
       );

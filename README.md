@@ -42,6 +42,12 @@ Optional `inputId`, `ariaLabel`, `ariaDescribedby` and `ariaInvalid` props name 
 search input and associate validation messages. The input/tree expose expanded,
 active and selected states; selected values can be removed with Enter or Space.
 
+When a parent fetches the options, pass an array to `options` and set `loading`
+while the request is pending. The open menu uses the existing `loadingText` or
+`loading-tip` slot. Local search reapplies the current query when the array changes.
+On failure, clear `loading` and use `noOptionsText` to explain why the list is empty.
+The built-in `loadOptions` and asynchronous search modes still manage their own requests.
+
 It's recommended to install vue3-treeselect via npm, and build your app using a bundler like [webpack](https://webpack.js.org/).
 
 ```bash

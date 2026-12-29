@@ -379,6 +379,14 @@ export default {
     },
 
     /**
+     * Root options are being fetched by the parent.
+     */
+    loading: {
+      type: Boolean,
+      default: false
+    },
+
+    /**
      * Text displayed when loading options.
      */
     loadingText: {
@@ -918,6 +926,10 @@ export default {
         // Re-initialize options when the `options` prop has changed.
         this.initialize();
         this.rootOptionsStates.isLoaded = Array.isArray(this.options);
+        // The user may have typed while the parent was fetching options.
+        if (!this.async && this.trigger.searchQuery) {
+          this.handleLocalSearch();
+        }
       },
       deep: true,
       immediate: true
